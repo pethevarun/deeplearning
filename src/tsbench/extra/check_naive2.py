@@ -7,7 +7,7 @@ from .m4_eval import series_scales, per_series, summarize
 
 # (sMAPE, MASE). Yearly/Monthly/Hourly MASE verified from N-BEATS supplement; rest VERIFY vs M4 paper Table 4.
 PUBLISHED = {"Yearly": (16.342, 3.974), "Quarterly": (11.012, 1.371), "Monthly": (14.427, 1.063),
-             "Weekly": (9.161, 2.777), "Daily": (3.045, 3.278), "Hourly": (18.145, 2.395)}
+             "Weekly": (9.161, 2.777), "Daily": (3.045, 3.278), "Hourly": (18.383, 2.395)}
 
 def main(freqs=tuple(SPEC), tol=0.005):
     ok = True
