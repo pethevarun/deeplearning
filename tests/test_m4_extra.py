@@ -30,14 +30,6 @@ def test_metrics_hand_example():
     assert mase(y, f, 2.0) == pytest.approx(1.75)            # mean(2,5)/2
     assert smape(y, f) == pytest.approx(100 * np.mean([4 / 22, 10 / 35]))
 
-def test_validator_catches_bad_ytrue(fake_cache):
-    d = load_m4("Quarterly", cache=fake_cache, download=False)
-    yh, _ = run_model(d, "naive1")
-    df = build_m4_frame(d, "naive1", 0, yh, np.ones(3))
-    assert validate_m4_forecast(df, d)
-    df.loc[0, "y_true"] += 1
-    with pytest.raises(ValueError):
-        validate_m4_forecast(df, d)
 
 def test_tsf_parser():
     txt = "@attribute series_name string\n@horizon 2\n@data\nT1:1,2,?,4\nT2:5,6,7\n"

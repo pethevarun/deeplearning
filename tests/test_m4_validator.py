@@ -29,7 +29,7 @@ def test_valid_full_and_sampled(fake_cache, tmp_path):
 def _wrong_m(df, meta, d):
     df["scale"] = np.repeat([mase_scale(y, 1) for y in d.train], 8)
 def _wrong_scale(df, meta, d): df["scale"] *= 1.0001
-def _missing_step(df, meta, d): df.drop(index=3, inplace=True)
+def _missing_step(df, meta, d): return df.drop(index=3)
 def _shift_y(df, meta, d): df["y_true"] = np.roll(df["y_true"].to_numpy(), 1)
 def _nan(df, meta, d): df.loc[2, "y_hat"] = np.nan
 def _dup(df, meta, d): df.loc[8:15, "series_id"] = df.loc[0, "series_id"]
@@ -43,7 +43,8 @@ def _ntrain(df, meta, d): df["n_train"] += 1
 def test_validator_rejects(fake_cache, tmp_path, mut):
     df, meta, full, d = make(fake_cache, tmp_path)
     df, meta = df.copy(), copy.deepcopy(meta)
-    mut(df, meta, d)
+    out = mut(df, meta, d)
+    df = df if out is None else out
     with pytest.raises(ValueError):
         validate_m4_forecast(df.reset_index(drop=True), meta, full)
 
