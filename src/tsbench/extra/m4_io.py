@@ -3,7 +3,8 @@ from pathlib import Path
 import numpy as np, pandas as pd
 from ..metrics import mase_scale
 from .m4 import sample_indices, subset
-
+PART_G_PATHS = ["src/tsbench/extra", "scripts/validate_m4.py", "scripts/eval_m4.py",
+                "tests/conftest.py", "tests/test_m4*"]
 # Independent copy of the official constants (do not import from the loader).
 OFFICIAL = {"Yearly": (6, 1), "Quarterly": (8, 4), "Monthly": (18, 12),
             "Weekly": (13, 1), "Daily": (14, 1), "Hourly": (48, 24)}   # (horizon, m)
@@ -95,7 +96,7 @@ def write_m4_forecasts(df, meta, full, out_dir="results/m4"):
     validate_m4_forecast(df, meta, full)
     s = stem(meta["frequency"], meta["model"], meta["seed"])
     meta = {**meta, "git_commit": _git("rev-parse", "--short", "HEAD"),
-            "git_dirty": bool(_git("status", "--porcelain", "--", "src", "scripts", "tests"))}
+            "git_dirty": bool(_git("status", "--porcelain", "--", *PART_G_PATHS)),}
     f, m_ = Path(out_dir, "forecasts"), Path(out_dir, "meta")
     f.mkdir(parents=True, exist_ok=True); m_.mkdir(parents=True, exist_ok=True)
     df.to_parquet(f / f"{s}.parquet", index=False)

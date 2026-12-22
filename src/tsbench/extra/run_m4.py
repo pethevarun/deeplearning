@@ -2,7 +2,7 @@ import argparse, subprocess, sys
 from .m4 import SPEC, load_m4, subset, sample_indices
 from .baselines import MODELS, run_model
 from .m4_eval import series_scales, per_series, summarize
-from .m4_io import build_m4_frame, write_m4_forecasts
+from .m4_io import build_m4_frame, write_m4_forecasts, PART_G_PATHS
 
 DEFAULT_N = {"Yearly": 500, "Quarterly": 500, "Monthly": 500, "Weekly": None, "Daily": None, "Hourly": None}
 
@@ -15,7 +15,7 @@ def main():
     ap.add_argument("--max-daily", type=int, default=None)
     ap.add_argument("--allow-dirty", action="store_true")
     a = ap.parse_args()
-    dirty = subprocess.run(["git", "status", "--porcelain", "--", "src", "scripts", "tests"],
+    dirty = subprocess.run(["git", "status", "--porcelain", "--", *PART_G_PATHS],
                            capture_output=True, text=True).stdout.strip()
     if dirty and not a.allow_dirty:
         sys.exit("Uncommitted code changes; commit first so git_commit in meta is meaningful.\n" + dirty)
