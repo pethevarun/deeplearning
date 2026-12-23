@@ -41,9 +41,9 @@ class NBeats(nn.Module):
 
 DEFAULT_CFG = dict(L=336, n_blocks=3, width=256, n_layers=4, lr=1e-3,
                    dropout=0.0, weight_decay=0.0, batch_size=128)
-SPACE = dict(L=[168, 336, 720, 1440], n_blocks=[3, 6, 10], width=[256, 512],
-             lr=[1e-3, 5e-4, 2e-4], dropout=[0.0, 0.1, 0.2],
-             weight_decay=[0.0, 1e-5, 1e-4], batch_size=[64, 128, 256])
+SPACE = dict(L=[168, 336, 720, 1440], n_blocks=[1, 2, 3, 6], width=[64, 128, 256, 512],
+             lr=[1e-3, 5e-4, 2e-4], dropout=[0.0, 0.1, 0.2, 0.3],
+             weight_decay=[0.0, 1e-5, 1e-4, 1e-3], batch_size=[64, 128, 256])
 SMOKE = dict(L=168, n_blocks=1, width=32, batch_size=256)
 
 def get_spec(variant):
