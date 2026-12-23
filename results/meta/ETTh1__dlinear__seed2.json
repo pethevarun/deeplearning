@@ -1,0 +1,196 @@
+{
+  "model": "dlinear",
+  "dataset": "ETTh1",
+  "seed": 2,
+  "fit_seconds": 2.3178746700286865,
+  "device": "cpu",
+  "hyperparameters": {
+    "L": 336,
+    "kernel": 25,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "batch_size": 256
+  },
+  "refit_policy": "train once on train block, early stop on val, no refit at test origins",
+  "tuning_seconds": 0.0,
+  "tuning_breakdown": [
+    {
+      "i": 0,
+      "cfg": {
+        "L": 336,
+        "kernel": 25,
+        "lr": 0.001,
+        "weight_decay": 0.0,
+        "batch_size": 128
+      },
+      "val_score": 1.1490509081336389,
+      "fit_seconds": 2.4743492603302,
+      "epochs": 9,
+      "n_params": 485280
+    },
+    {
+      "i": 1,
+      "cfg": {
+        "L": 1440,
+        "kernel": 25,
+        "lr": 0.0002,
+        "weight_decay": 0.0001,
+        "batch_size": 128
+      },
+      "val_score": 1.2959911078642345,
+      "fit_seconds": 10.352166652679443,
+      "epochs": 16,
+      "n_params": 2075040
+    },
+    {
+      "i": 2,
+      "cfg": {
+        "L": 168,
+        "kernel": 25,
+        "lr": 0.0002,
+        "weight_decay": 0.0,
+        "batch_size": 64
+      },
+      "val_score": 1.1670561516171047,
+      "fit_seconds": 7.193551778793335,
+      "epochs": 18,
+      "n_params": 243360
+    },
+    {
+      "i": 3,
+      "cfg": {
+        "L": 168,
+        "kernel": 25,
+        "lr": 0.001,
+        "weight_decay": 1e-05,
+        "batch_size": 64
+      },
+      "val_score": 1.1637412930348399,
+      "fit_seconds": 12.865976572036743,
+      "epochs": 31,
+      "n_params": 243360
+    },
+    {
+      "i": 4,
+      "cfg": {
+        "L": 1440,
+        "kernel": 25,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 64
+      },
+      "val_score": 1.2628518712652421,
+      "fit_seconds": 11.34657096862793,
+      "epochs": 10,
+      "n_params": 2075040
+    },
+    {
+      "i": 5,
+      "cfg": {
+        "L": 1440,
+        "kernel": 25,
+        "lr": 0.0002,
+        "weight_decay": 0.0001,
+        "batch_size": 64
+      },
+      "val_score": 1.280586695368791,
+      "fit_seconds": 12.538849353790283,
+      "epochs": 11,
+      "n_params": 2075040
+    },
+    {
+      "i": 6,
+      "cfg": {
+        "L": 720,
+        "kernel": 25,
+        "lr": 0.0005,
+        "weight_decay": 0.0,
+        "batch_size": 128
+      },
+      "val_score": 1.1917323228118017,
+      "fit_seconds": 10.78311038017273,
+      "epochs": 16,
+      "n_params": 1038240
+    },
+    {
+      "i": 7,
+      "cfg": {
+        "L": 1440,
+        "kernel": 25,
+        "lr": 0.0002,
+        "weight_decay": 1e-05,
+        "batch_size": 256
+      },
+      "val_score": 1.2943441287638386,
+      "fit_seconds": 12.113481044769287,
+      "epochs": 23,
+      "n_params": 2075040
+    },
+    {
+      "i": 8,
+      "cfg": {
+        "L": 720,
+        "kernel": 25,
+        "lr": 0.0002,
+        "weight_decay": 0.0001,
+        "batch_size": 128
+      },
+      "val_score": 1.1861386984568654,
+      "fit_seconds": 12.689636945724487,
+      "epochs": 28,
+      "n_params": 1038240
+    },
+    {
+      "i": 9,
+      "cfg": {
+        "L": 168,
+        "kernel": 25,
+        "lr": 0.0002,
+        "weight_decay": 0.0001,
+        "batch_size": 64
+      },
+      "val_score": 1.1622608013645856,
+      "fit_seconds": 8.174471855163574,
+      "epochs": 18,
+      "n_params": 243360
+    },
+    {
+      "i": 10,
+      "cfg": {
+        "L": 1440,
+        "kernel": 25,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 256
+      },
+      "val_score": 1.2858330809577467,
+      "fit_seconds": 4.950355052947998,
+      "epochs": 10,
+      "n_params": 2075040
+    },
+    {
+      "i": 11,
+      "cfg": {
+        "L": 336,
+        "kernel": 25,
+        "lr": 0.001,
+        "weight_decay": 0.0,
+        "batch_size": 256
+      },
+      "val_score": 1.1490410863641423,
+      "fit_seconds": 2.3312246799468994,
+      "epochs": 11,
+      "n_params": 485280
+    }
+  ],
+  "tuning_candidates": 12,
+  "tuning_shared_from_seed": 0,
+  "n_fallbacks": 0,
+  "inference_seconds": 0.0,
+  "n_parameters": 485280,
+  "epochs_trained": 11,
+  "seconds_per_epoch": 0.21071587909351697,
+  "best_val_loss": 0.30683003939115083,
+  "git_commit": "137c625",
+  "decisions_version": 1
+}
