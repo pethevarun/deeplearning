@@ -20,6 +20,18 @@ REFERENCE_MASE = {  # mean MASE at 24 / 168 / 720 h (Parts B, C final)
 # ---------- model registry ----------
 @dataclass
 class ModelSpec:
+    """Contract for a model file src/tsbench/deep/<name>.py (follow dlinear.py; nbeats.py has more options).
+
+    The file defines an nn.Module mapping a float tensor (B, L) -> (B, 720), and
+        get_spec(variant: str) -> ModelSpec
+    where `variant` is the registered name (a "_norm" suffix means subtract each window's mean).
+      build        cfg dict -> nn.Module
+      default_cfg  must contain L, lr, weight_decay, batch_size (the trainer reads these)
+      space        key -> list of values for random search (default config is always included)
+      smoke_cfg    tiny overrides used by --smoke
+    Register the name in MODEL_MODULES and add it to VARIANTS in tests/test_common.py.
+    The trainer uses Adam, L1 loss, grad-clip 1.0 and early stopping; the model only defines the network.
+    """
     build: callable          # cfg dict -> nn.Module (input (B, L) -> output (B, H_MAX))
     default_cfg: dict        # must contain L, lr, weight_decay, batch_size
     space: dict              # random-search space: key -> list of values
