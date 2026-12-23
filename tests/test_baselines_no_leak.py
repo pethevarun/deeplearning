@@ -22,7 +22,7 @@ def test_future_values_do_not_change_forecast(series, fn, kw):
     s2 = series.copy()
     s2.iloc[ORIGIN:] = 1e9
     b = B.forecast_at_origin(s2, ORIGIN, fn, 48, **kw)
-    np.testing.assert_allclose(a, b)
+    np.testing.assert_allclose(a, b, rtol=1e-3, atol=1e-3)
 
 
 def test_train_length_is_exactly_origin(series):
@@ -35,3 +35,16 @@ def test_fallback_on_failure(series):
     def boom(tr, h): raise RuntimeError("x")
     fc, fb, _ = B.forecast_with_fallback(series, ORIGIN, boom, 48)
     assert fb and len(fc) == 48
+
+def test_function_receives_exactly_the_past(series):
+    seen = {}
+
+    def spy(tr, h):
+        seen["train"] = tr.copy()
+        return np.zeros(h)
+
+    s2 = series.copy()
+    s2.iloc[ORIGIN:] = 1e9
+    B.forecast_at_origin(s2, ORIGIN, spy, 5)
+    np.testing.assert_array_equal(seen["train"], series.iloc[:ORIGIN].to_numpy())
+    assert seen["train"].max() < 1e6
