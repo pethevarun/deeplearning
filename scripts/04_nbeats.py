@@ -1,6 +1,6 @@
 """Part D deep models. Examples:
   python scripts/04_nbeats.py --dataset ETTh1 --variant dlinear --smoke
-  python scripts/04_nbeats.py --dataset ETTh1 --variant dlinear --seed 0
+  python scripts/04_nbeats.py --dataset ETTh1 --variant nbeats --no-tune     (default config, writes nothing)
   python scripts/04_nbeats.py --dataset ETTh1 --variant nbeats --seed 0
 """
 import argparse, json, subprocess, sys, time
@@ -16,6 +16,15 @@ from tsbench.deep.common import (Scaler, get_spec, fit, tune, predict_origins, p
                                  build_meta, summarize, save_curve, REFERENCE_MASE, MODEL_MODULES)
 
 
+def print_table(a, ours):
+    print("MASE 24h / 168h / 720h")
+    print(f"{a.variant:>16}: " + " / ".join(f"{ours[h][0]:.3f}" for h in HORIZONS))
+    for b, vals in REFERENCE_MASE[a.dataset].items():
+        print(f"{b:>16}: " + " / ".join(f"{x:.3f}" for x in vals))
+    for h in HORIZONS:
+        print(f"  {h}: sMAPE={ours[h][1]:.2f}%  RMSE={ours[h][2]:.3f}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", default="ETTh1", choices=["ETTh1", "ETTh2"])
@@ -23,6 +32,8 @@ def main():
     ap.add_argument("--variant", default="nbeats", choices=list(MODEL_MODULES))
     ap.add_argument("--device", default=None)
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--no-tune", action="store_true",
+                    help="train the default config once, print timing and metrics, write nothing")
     ap.add_argument("--max-epochs", type=int, default=40)
     ap.add_argument("--patience", type=int, default=5)
     a = ap.parse_args()
@@ -33,10 +44,10 @@ def main():
     scaler = Scaler.fit(values[:8640])                  # train rows only
     scaled_tv = scaler.transform(values[:VAL_END])      # test rows are never passed to training
     tune_file = Path("results/tuning") / f"{a.dataset}__{a.variant}.json"
+    spec = get_spec(a.variant)
 
     # ---------- smoke: tiny model, 2 epochs, 2 origins, writes nothing ----------
     if a.smoke:
-        spec = get_spec(a.variant)
         cfg = {**spec.default_cfg, **spec.smoke_cfg}
         t0 = time.time()
         res = fit(cfg, scaled_tv, a.variant, 0, device, max_epochs=2)
@@ -46,6 +57,20 @@ def main():
               f"epochs={res['epochs']} s/epoch={res['fit_seconds']/res['epochs']:.2f} "
               f"params={res['n_params']} fallbacks={nf}")
         print({k: tuple(round(x, 3) for x in v) for k, v in summarize(series, preds).items()})
+        return
+
+    # ---------- no-tune: default config, full data, writes nothing ----------
+    if a.no_tune:
+        cfg = dict(spec.default_cfg)
+        res = fit(cfg, scaled_tv, a.variant, a.seed, device,
+                  max_epochs=a.max_epochs, patience=a.patience)
+        t0 = time.time()
+        preds, nf = predict_origins(res["model"], values, scaler, get_origins(), cfg["L"], device)
+        print(f"NO-TUNE {a.dataset} {a.variant} seed{a.seed} device={device} cfg={cfg}")
+        print(f"fit={res['fit_seconds']:.1f}s epochs={res['epochs']} "
+              f"s/epoch={res['fit_seconds']/res['epochs']:.2f} params={res['n_params']:,} "
+              f"best_val_loss={res['best_val_loss']:.4f} inference={time.time()-t0:.2f}s fallbacks={nf}")
+        print_table(a, summarize(series, preds))
         return
 
     # ---------- real run ----------
@@ -77,16 +102,10 @@ def main():
     df = build_frame(series, a.dataset, a.variant, a.seed, origins, preds)
     print("wrote", write_forecasts(df, meta, series=series))
 
-    ours = summarize(series, preds)
     print(f"\n{a.dataset} {a.variant} seed{a.seed} device={device} fit={res['fit_seconds']:.0f}s "
           f"({meta['seconds_per_epoch']:.2f}s/epoch, {res['epochs']} epochs, {res['n_params']:,} params)")
-    print("MASE 24h / 168h / 720h")
-    print(f"{a.variant:>16}: " + " / ".join(f"{ours[h][0]:.3f}" for h in HORIZONS))
-    for b, vals in REFERENCE_MASE[a.dataset].items():
-        print(f"{b:>16}: " + " / ".join(f"{x:.3f}" for x in vals))
-    for h in HORIZONS:
-        print(f"  {h}: sMAPE={ours[h][1]:.2f}%  RMSE={ours[h][2]:.3f}")
-    # bias_share / debiased MAE come from your existing script (CLI args unknown to me; adjust if needed)
+    print_table(a, summarize(series, preds))
+    # bias_share / debiased MAE come from your existing script
     subprocess.run([sys.executable, "scripts/bias_test.py"], check=False)
 
 
