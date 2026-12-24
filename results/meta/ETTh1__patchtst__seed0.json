@@ -1,0 +1,300 @@
+{
+  "model": "patchtst",
+  "dataset": "ETTh1",
+  "seed": 0,
+  "fit_seconds": 6.7930543422698975,
+  "device": "cuda",
+  "hyperparameters": {
+    "L": 336,
+    "patch": [
+      24,
+      12
+    ],
+    "d_model": 64,
+    "n_layers": 2,
+    "n_heads": 8,
+    "dropout": 0.1,
+    "head_dim": 16,
+    "lr": 0.0002,
+    "weight_decay": 0.0001,
+    "batch_size": 64
+  },
+  "refit_policy": "train once on train block, early stop on val, no refit at test origins",
+  "tuning_seconds": 93.92279005050659,
+  "tuning_breakdown": [
+    {
+      "i": 0,
+      "cfg": {
+        "L": 336,
+        "patch": [
+          16,
+          8
+        ],
+        "d_model": 64,
+        "n_layers": 2,
+        "n_heads": 4,
+        "dropout": 0.2,
+        "head_dim": 16,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 128
+      },
+      "val_score": 1.1325701112329114,
+      "fit_seconds": 4.6181640625,
+      "epochs": 9,
+      "n_params": 544864
+    },
+    {
+      "i": 1,
+      "cfg": {
+        "L": 336,
+        "patch": [
+          24,
+          12
+        ],
+        "d_model": 64,
+        "n_layers": 3,
+        "n_heads": 4,
+        "dropout": 0.3,
+        "head_dim": 0,
+        "lr": 0.0002,
+        "weight_decay": 0.0001,
+        "batch_size": 128
+      },
+      "val_score": 1.1435913123216381,
+      "fit_seconds": 8.6336989402771,
+      "epochs": 15,
+      "n_params": 1348752
+    },
+    {
+      "i": 2,
+      "cfg": {
+        "L": 512,
+        "patch": [
+          16,
+          8
+        ],
+        "d_model": 128,
+        "n_layers": 2,
+        "n_heads": 4,
+        "dropout": 0.2,
+        "head_dim": 32,
+        "lr": 0.0002,
+        "weight_decay": 0.0001,
+        "batch_size": 128
+      },
+      "val_score": 1.1834678721541492,
+      "fit_seconds": 4.566996097564697,
+      "epochs": 6,
+      "n_params": 1731824
+    },
+    {
+      "i": 3,
+      "cfg": {
+        "L": 512,
+        "patch": [
+          16,
+          8
+        ],
+        "d_model": 128,
+        "n_layers": 3,
+        "n_heads": 4,
+        "dropout": 0.1,
+        "head_dim": 0,
+        "lr": 0.0002,
+        "weight_decay": 0.0001,
+        "batch_size": 64
+      },
+      "val_score": 1.236774496204109,
+      "fit_seconds": 8.59529733657837,
+      "epochs": 6,
+      "n_params": 6214736
+    },
+    {
+      "i": 4,
+      "cfg": {
+        "L": 512,
+        "patch": [
+          16,
+          8
+        ],
+        "d_model": 128,
+        "n_layers": 3,
+        "n_heads": 4,
+        "dropout": 0.1,
+        "head_dim": 32,
+        "lr": 0.0005,
+        "weight_decay": 0.0001,
+        "batch_size": 64
+      },
+      "val_score": 1.1579187483383502,
+      "fit_seconds": 8.39306116104126,
+      "epochs": 7,
+      "n_params": 1864304
+    },
+    {
+      "i": 5,
+      "cfg": {
+        "L": 336,
+        "patch": [
+          24,
+          12
+        ],
+        "d_model": 64,
+        "n_layers": 2,
+        "n_heads": 8,
+        "dropout": 0.1,
+        "head_dim": 16,
+        "lr": 0.0002,
+        "weight_decay": 0.0001,
+        "batch_size": 64
+      },
+      "val_score": 1.120368840267486,
+      "fit_seconds": 6.7930543422698975,
+      "epochs": 8,
+      "n_params": 383200
+    },
+    {
+      "i": 6,
+      "cfg": {
+        "L": 336,
+        "patch": [
+          16,
+          8
+        ],
+        "d_model": 128,
+        "n_layers": 3,
+        "n_heads": 8,
+        "dropout": 0.3,
+        "head_dim": 0,
+        "lr": 0.0002,
+        "weight_decay": 0.0001,
+        "batch_size": 128
+      },
+      "val_score": 1.2119358722497657,
+      "fit_seconds": 11.723877429962158,
+      "epochs": 12,
+      "n_params": 4184400
+    },
+    {
+      "i": 7,
+      "cfg": {
+        "L": 336,
+        "patch": [
+          16,
+          8
+        ],
+        "d_model": 128,
+        "n_layers": 3,
+        "n_heads": 8,
+        "dropout": 0.1,
+        "head_dim": 32,
+        "lr": 0.0005,
+        "weight_decay": 0.0001,
+        "batch_size": 64
+      },
+      "val_score": 1.1941206923898409,
+      "fit_seconds": 8.03072476387024,
+      "epochs": 7,
+      "n_params": 1354608
+    },
+    {
+      "i": 8,
+      "cfg": {
+        "L": 336,
+        "patch": [
+          16,
+          8
+        ],
+        "d_model": 128,
+        "n_layers": 2,
+        "n_heads": 8,
+        "dropout": 0.2,
+        "head_dim": 0,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 128
+      },
+      "val_score": 1.1327516994783906,
+      "fit_seconds": 5.917854309082031,
+      "epochs": 8,
+      "n_params": 4051920
+    },
+    {
+      "i": 9,
+      "cfg": {
+        "L": 336,
+        "patch": [
+          24,
+          12
+        ],
+        "d_model": 128,
+        "n_layers": 2,
+        "n_heads": 8,
+        "dropout": 0.1,
+        "head_dim": 16,
+        "lr": 0.0005,
+        "weight_decay": 0.0001,
+        "batch_size": 64
+      },
+      "val_score": 1.237361916074892,
+      "fit_seconds": 5.220498085021973,
+      "epochs": 6,
+      "n_params": 585696
+    },
+    {
+      "i": 10,
+      "cfg": {
+        "L": 512,
+        "patch": [
+          16,
+          8
+        ],
+        "d_model": 128,
+        "n_layers": 3,
+        "n_heads": 4,
+        "dropout": 0.1,
+        "head_dim": 32,
+        "lr": 0.0005,
+        "weight_decay": 0.0001,
+        "batch_size": 128
+      },
+      "val_score": 1.3302124947445524,
+      "fit_seconds": 11.199467420578003,
+      "epochs": 10,
+      "n_params": 1864304
+    },
+    {
+      "i": 11,
+      "cfg": {
+        "L": 336,
+        "patch": [
+          16,
+          8
+        ],
+        "d_model": 64,
+        "n_layers": 2,
+        "n_heads": 8,
+        "dropout": 0.2,
+        "head_dim": 32,
+        "lr": 0.0002,
+        "weight_decay": 0.0001,
+        "batch_size": 64
+      },
+      "val_score": 1.2029823030487097,
+      "fit_seconds": 8.678492784500122,
+      "epochs": 10,
+      "n_params": 1018224
+    }
+  ],
+  "tuning_candidates": 12,
+  "tuning_shared_from_seed": null,
+  "n_fallbacks": 0,
+  "inference_seconds": 0.0015780925750732422,
+  "n_parameters": 383200,
+  "epochs_trained": 8,
+  "seconds_per_epoch": 0.8491317927837372,
+  "best_val_loss": 0.2844616397396549,
+  "git_commit": "84999e6",
+  "decisions_version": 1
+}
