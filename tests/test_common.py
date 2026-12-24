@@ -2,7 +2,7 @@ import numpy as np, pytest, torch
 from tsbench.schema import META_REQUIRED
 from tsbench.deep.common import Scaler, get_spec, fit, predict_origins, build_meta
 
-VARIANTS = ["nbeats", "nbeats_norm", "dlinear", "dlinear_norm"]
+VARIANTS = ["nbeats", "nbeats_norm", "dlinear", "dlinear_norm", "patchtst", "patchtst_norevin"]
 
 def _vals(n=14400):
     return np.random.default_rng(0).normal(10, 3, n).cumsum() / 50 + 10

@@ -38,7 +38,7 @@ class ModelSpec:
     smoke_cfg: dict = field(default_factory=dict)   # tiny overrides for --smoke
     check_cfg: callable = None   # optional: cfg -> None if valid, else a reason string (invalid cfgs are never sampled)
 
-MODEL_MODULES = {"nbeats": "nbeats", "nbeats_norm": "nbeats", "dlinear": "dlinear", "dlinear_norm": "dlinear"}
+MODEL_MODULES = {"nbeats": "nbeats", "nbeats_norm": "nbeats", "dlinear": "dlinear", "dlinear_norm": "dlinear", "patchtst": "patchtst", "patchtst_norevin": "patchtst"}
 
 def get_spec(variant):
     mod = importlib.import_module(f"tsbench.deep.{MODEL_MODULES[variant]}")  # lazy: avoids circular import
