@@ -36,6 +36,7 @@ class ModelSpec:
     default_cfg: dict        # must contain L, lr, weight_decay, batch_size
     space: dict              # random-search space: key -> list of values
     smoke_cfg: dict = field(default_factory=dict)   # tiny overrides for --smoke
+    check_cfg: callable = None   # optional: cfg -> None if valid, else a reason string (invalid cfgs are never sampled)
 
 MODEL_MODULES = {"nbeats": "nbeats", "nbeats_norm": "nbeats", "dlinear": "dlinear", "dlinear_norm": "dlinear"}
 
@@ -198,13 +199,28 @@ def summarize(series, preds):
     return out
 
 # ---------- tuning ----------
-def sample_configs(spec, n=12, rng_seed=1234):
+def sample_configs(spec, n=12, rng_seed=1234, max_attempts=None):
+    """Default config first, then random draws. Optional spec.check_cfg rejects invalid configs (logged).
+    Draws are capped so rejections cannot loop forever; fewer than n configs is reported, not hidden."""
     rng = np.random.default_rng(rng_seed)
-    cfgs = [dict(spec.default_cfg)]                       # default config always included
-    while len(cfgs) < n:
+    check = spec.check_cfg
+    cfgs = [dict(spec.default_cfg)]
+    if check is not None and check(cfgs[0]):
+        raise ValueError(f"default config is invalid: {check(cfgs[0])}")
+    cap = max_attempts if max_attempts is not None else 50 * n
+    attempts = rejected = 0
+    while len(cfgs) < n and attempts < cap:
+        attempts += 1
         c = {**spec.default_cfg, **{k: v[int(rng.integers(len(v)))] for k, v in spec.space.items()}}
+        why = check(c) if check is not None else None
+        if why:
+            rejected += 1
+            print(f"  rejected cfg: {why}")
+            continue
         if c not in cfgs:
             cfgs.append(c)
+    if len(cfgs) < n:
+        print(f"  WARNING: only {len(cfgs)} of {n} configs after {attempts} attempts ({rejected} rejected)")
     return cfgs
 
 def tune(series, scaled_trainval, scaler, variant, device, ckpt_dir, n=12,
