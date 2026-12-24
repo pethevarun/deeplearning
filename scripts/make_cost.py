@@ -25,6 +25,8 @@ t = (df.groupby(["dataset", "model"])
        .join(tune).reset_index())
 refit = t.refit_policy.str.contains("refit at every origin")
 t["fit_s_per_origin_approx"] = (t.fit_s / 10).where(refit)
+NOTES = {"patchtst": "RevIN on", "patchtst_norevin": "RevIN off (global train-fit scaler only)"}
+t["note"] = t.model.map(NOTES).fillna("")
 t = t.round(2)
 t.to_csv("results/cost_table.csv", index=False)
 print(t.to_string(index=False))

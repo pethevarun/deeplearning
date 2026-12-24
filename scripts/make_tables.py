@@ -35,6 +35,8 @@ agg = g[["MASE", "sMAPE", "RMSE"]].agg(["mean", "std"])
 agg["n_seeds"] = g.seed.nunique()
 agg = agg.reset_index()
 agg.columns = ["_".join(c).strip("_") for c in agg.columns]
+NOTES = {"patchtst": "RevIN on", "patchtst_norevin": "RevIN off (global train-fit scaler only)"}
+agg["note"] = agg.model.map(NOTES).fillna("")
 agg["o"] = agg.h.map(order)
 agg = agg.sort_values(["dataset", "o", "MASE_mean"]).drop(columns="o")
 agg.round(3).to_csv("results/summary_table.csv", index=False)
